@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrenador de Debate — 100% Gratuito · Parlamento Británico y MUN</title>
+  <style>
+    /* =========================================================================
+       SISTEMA DE DISEÑO AUTOCONTENIDO (CSS PURO SIN DEPENDENCIAS EXTERNAS)
+       Garantiza apertura instantánea en Chrome vía file:// sin bloqueos de red
+       ========================================================================= */
+    :root {
+      --navy-950: #060d1f;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #fcd34d;
+      --gold-100: #fef3c7;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-xl: 0 20px 35px rgba(6, 13, 31, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--navy-900);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: var(--navy-950);
+      color: var(--white);
+      border-bottom: 1px solid var(--navy-800);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .free-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .main-tabs {
+      display: flex;
+      background: var(--navy-900);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--navy-800);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      background: var(--gold-400);
+      color: var(--navy-950);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-tool-btn {
+      border: 1px solid var(--navy-700);
+      background: var(--navy-900);
+      color: var(--gold-300);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .header-tool-btn:hover {
+      background: var(--navy-800);
+    }
+
+    .badge-count {
+      background: rgba(245, 158, 11, 0.25);
+      color: var(--gold-300);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--slate-100);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-500);
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    /* FORMULARIOS Y BOTONES */
+    label.field-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--navy-900);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-800);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: var(--white);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--emerald-500);
+    }
+
+    .btn-amber {
+      background: var(--gold-400);
+      color: var(--navy-950);
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: var(--gold-500);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--navy-800);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--slate-200);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* GRID DE BANCADAS BP */
+    .chambers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .chamber-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-200);
+      background: var(--slate-50);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chamber-card:hover {
+      background: var(--white);
+      border-color: var(--slate-300);
+    }
+
+    .chamber-card.selected {
+      background: var(--navy-900);
+      border-color: var(--gold-400);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+
+    .chamber-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--navy-800);
+      color: var(--gold-300);
+      margin-bottom: 8px;
+    }
+
+    .chamber-card.selected .chamber-badge {
+      background: var(--gold-400);
+      color: var(--navy-950);
+    }
+
+    .chamber-name {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .chamber-roles {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    .chamber-card.selected .chamber-roles {
+      color: var(--gold-300);
+    }
+
+    .chamber-duty {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .chamber-card.selected .chamber-duty {
+      color: var(--slate-300);
+    }
+
+    /* CRONÓMETRO BP */
+    .timer-panel {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--navy-800);
+    }
+
+    .timer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .timer-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .timer-digits {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .poi-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-300);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .poi-pill.open {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .poi-pill.over {
+      background: rgba(225, 29, 72, 0.22);
+      color: #fda4af;
+      border-color: rgba(225, 29, 72, 0.45);
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background: var(--navy-800);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold-400);
+      width: 0%;
+      transition: width 0.3s linear;
+    }
+
+    .progress-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .timer-alert-banner {
+      margin-top: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-300);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* SUB-TABS */
+    .subtabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .subtab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--navy-800);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .subtab-btn:hover {
+      background: var(--slate-100);
+    }
+
+    .subtab-btn.active {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      border-color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* MUN GRID */
+    .mun-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--navy-800);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: var(--gold-100);
+      border-color: var(--gold-400);
+    }
+
+    /* CAJAS DE RESULTADO */
+    .result-wrapper {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .result-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-100);
+      color: #78350f;
+    }
+
+    .result-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 20px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .result-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 18px 0 10px;
+    }
+
+    .result-box h3:first-child {
+      margin-top: 0;
+    }
+
+    .result-box h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      border-left: 4px solid var(--gold-400);
+      padding-left: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .result-box p {
+      margin-bottom: 10px;
+      color: var(--navy-800);
+    }
+
+    .result-box ul {
+      margin: 8px 0 12px 20px;
+    }
+
+    .result-box li {
+      margin-bottom: 6px;
+      color: var(--navy-800);
+    }
+
+    .formal-doc {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-banner {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .score-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--gold-300);
+    }
+
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .protocol-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .protocol-item h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .protocol-item p {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+    }
+
+    /* PANEL LATERAL CUADERNO */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 31, 0.65);
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 540px;
+      background: var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .drawer-head {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-tools {
+      padding: 12px 20px;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      background: var(--slate-50);
+    }
+
+    .note-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* MODAL CONFIGURACIÓN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 31, 0.72);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: var(--navy-950);
+      color: var(--gold-300);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-xl);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">Notificación</div>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/>
+            <path d="m16 16 6-6"/>
+            <path d="m8 8 6-6"/>
+            <path d="m9 7 8 8"/>
+            <path d="m21 11-8-8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Entrenador de Debate</h1>
+            <span class="free-badge">100% Gratuito · Sin Registro · Uso Ilimitado</span>
+          </div>
+          <p class="brand-sub">Parlamento Británico (BP) &amp; Modelo de Naciones Unidas (MUN) · Funciona Offline en Chrome</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <nav class="main-tabs">
+          <button id="nav-bp" class="tab-btn active" onclick="switchModule('BP')">
+            Parlamento Británico (BP)
+          </button>
+          <button id="nav-mun" class="tab-btn" onclick="switchModule('MUN')">
+            Naciones Unidas (MUN)
+          </button>
+        </nav>
+
+        <button class="header-tool-btn" onclick="openSettingsModal()" title="Opcional: Conectar API Key gratuita de Google AI Studio">
+          <span id="ai-mode-label">Motor Offline</span>
+        </button>
+
+        <button class="header-tool-btn" onclick="toggleNotebook(true)">
+          <span>Cuaderno</span>
+          <span id="notebook-count" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: PARLAMENTO BRITÁNICO (BP)                                 -->
+    <!-- =================================================================== -->
+    <div id="module-bp">
+
+      <!-- Configuración de Moción y Bancadas -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Sala de Debate Parlamentario</span>
+            <h2 class="card-title serif">Moción y Selección de Cámara (BP)</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="bp-topic-cat" style="width:auto; padding:8px 12px; font-size:0.8rem; font-weight:600;">
+              <option value="all">Todas las categorías</option>
+              <option value="tecnologia">Tecnología e IA</option>
+              <option value="economia">Economía y Trabajo</option>
+              <option value="politica">Política y Democracia</option>
+              <option value="etica">Ética y Sociedad</option>
+              <option value="rrii">Relaciones Internacionales</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="pickRandomMotion()">
+              Moción Aleatoria
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="bp-motion">Moción / Tópico del Debate</label>
+          <textarea id="bp-motion" rows="2">Esta Casa lamenta la comercialización de la exploración espacial por parte de empresas privadas.</textarea>
+        </div>
+
+        <div style="margin-top:18px;">
+          <label class="field-label">Selecciona tu Bancada Oficial</label>
+          <div id="bp-chambers" class="chambers-grid"></div>
+        </div>
+      </section>
+
+      <!-- Cronómetro Oficial 7:00 BP -->
+      <section class="timer-panel">
+        <div class="timer-top">
+          <strong style="font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--slate-300);">
+            Cronómetro Oficial Parlamento Británico (07:00 min)
+          </strong>
+          <div style="display:flex; gap:8px;">
+            <button id="bp-bell-toggle" class="btn btn-secondary btn-sm" style="background:var(--navy-800); color:var(--gold-300); border-color:var(--navy-700);" onclick="toggleBPBell()">
+              Campana: Activada
+            </button>
+            <button class="btn btn-secondary btn-sm" style="background:var(--navy-800); color:var(--white); border-color:var(--navy-700);" onclick="ringBell(1)">
+              Probar Campana
+            </button>
+          </div>
+        </div>
+
+        <div class="timer-main">
+          <div>
+            <div class="timer-digits mono">
+              <span id="bp-clock">00:00</span>
+              <span style="font-size:1rem; font-weight:400; color:var(--slate-400);">/ 07:00</span>
+            </div>
+            <div id="bp-poi-status" class="poi-pill">
+              Tiempo Protegido Inicial (0:00 – 1:00) · Sin POIs
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="bp-clock-btn" class="btn btn-emerald" onclick="toggleBPClock()">
+              Iniciar Discurso
+            </button>
+            <button class="btn btn-secondary" style="background:var(--navy-800); color:var(--white); border-color:var(--navy-700);" onclick="resetBPClock()">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="bp-progress" class="progress-fill"></div>
+          <div class="progress-marker" style="left:14.28%;" title="Minuto 1:00 — Apertura de POIs"></div>
+          <div class="progress-marker" style="left:85.71%;" title="Minuto 6:00 — Cierre de POIs"></div>
+        </div>
+
+        <div id="bp-clock-alert" class="timer-alert-banner hidden"></div>
+      </section>
+
+      <!-- Pestañas de Herramientas BP -->
+      <div class="subtabs-row">
+        <button id="bp-subtab-prep" class="subtab-btn active" onclick="switchBPSubtab('prep')">
+          1. Generador de Casefile &amp; Prep Time (15 min)
+        </button>
+        <button id="bp-subtab-judge" class="subtab-btn" onclick="switchBPSubtab('judge')">
+          2. Revisor y Adjudicador AREL (Escala 50–100 pts)
+        </button>
+      </div>
+
+      <!-- SUB-VISTA BP 1: GENERADOR DE CASEFILE -->
+      <section id="bp-panel-prep" class="card">
+        <h3 id="bp-prep-title" class="card-title" style="font-size:1.1rem;">Preparación Estratégica: Alta de Gobierno (AG)</h3>
+        <p style="font-size:0.88rem; color:var(--slate-600); margin:6px 0 16px;">
+          Construye definición y encuadre del estatus quo, métricas de impacto, 3 argumentos estructurales en formato <strong>AREL</strong> (Afirmación, Razonamiento, Evidencia, Link), refutaciones esperadas y Puntos de Información (POIs) adaptados a la moción.
+        </p>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="bp-prep-notes">Enfoque específico o duda táctica (Opcional)</label>
+          <input id="bp-prep-notes" type="text" placeholder="Ej. Enfócate en incentivos económicos, derechos individuales o cómo diferenciar la extensión de Baja..." />
+        </div>
+
+        <button id="btn-bp-prep" class="btn btn-primary" onclick="generateBPPrep()">
+          Generar Casefile y Estrategia de Bancada
+        </button>
+
+        <div id="bp-prep-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag">Casefile Estratégico BP</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('bp-prep-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Casefile BP', 'Parlamento Británico', 'bp-prep-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="bp-prep-result" class="result-box"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA BP 2: ADJUDICADOR AREL -->
+      <section id="bp-panel-judge" class="card hidden">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+          <div>
+            <h3 class="card-title" style="font-size:1.1rem;">Panel de Adjudicación Principal (Escala BP 50–100)</h3>
+            <p style="font-size:0.88rem; color:var(--slate-600); margin-top:4px;">
+              Escribe o pega tu argumento o discurso. Evaluaremos estructura <strong>AREL</strong>, relevancia con la moción, cumplimiento del rol de tu cámara, detección de falacias y puntaje oficial.
+            </p>
+          </div>
+          <div style="min-width:230px;">
+            <label class="field-label" for="bp-speaker-pos">Posición del Orador</label>
+            <select id="bp-speaker-pos" style="padding:8px 12px; font-size:0.82rem; font-weight:700;">
+              <option value="Primer Orador (PM / LO / Extensionista)">Primer Orador (PM / LO / Extensionista)</option>
+              <option value="Segundo Orador / Látigo (VPM / VLO / Látigo)">Segundo Orador / Látigo (VPM / VLO / Látigo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="bp-arg-text">Tu Argumento o Discurso a Evaluar</label>
+          <textarea id="bp-arg-text" rows="6" placeholder="Escribe tu argumento aquí. Ejemplo:&#10;Afirmación: Sostenemos que la moción protege a los sectores más vulnerables...&#10;Razonamiento: Esto ocurre porque los incentivos actuales generan que...&#10;Evidencia: Como se observa en casos comparados donde...&#10;Link de impacto: Por lo tanto, esto importa más que el argumento contrario porque..."></textarea>
+        </div>
+
+        <button id="btn-bp-judge" class="btn btn-primary" onclick="evaluateBPArgument()">
+          Evaluar Argumento y Asignar Puntaje
+        </button>
+
+        <div id="bp-judge-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag" style="background:var(--navy-900); color:var(--gold-300);">Devolución Oficial del Juez Principal</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('bp-judge-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Evaluación Juez BP', 'Parlamento Británico', 'bp-judge-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="bp-judge-result" class="result-box"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: MODELO DE NACIONES UNIDAS (MUN)                           -->
+    <!-- =================================================================== -->
+    <div id="module-mun" class="hidden">
+
+      <!-- Credenciales y los 18 Comités -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Cuerpo Diplomático &amp; Secretaría General</span>
+            <h2 class="card-title serif">Credenciales de Delegación y Comité ONU</h2>
+          </div>
+          <span class="result-tag">18 Órganos y Comités Incluidos</span>
+        </div>
+
+        <div class="mun-grid-3">
+          <div>
+            <label class="field-label" for="mun-committee">Comité / Órgano Internacional</label>
+            <select id="mun-committee" onchange="handleCommitteeSelect()"></select>
+            <p id="mun-committee-info" style="font-size:0.76rem; color:var(--slate-500); margin-top:6px;"></p>
+          </div>
+
+          <div>
+            <label class="field-label" for="mun-country">País / Delegación Representada</label>
+            <input id="mun-country" type="text" value="México" placeholder="Ej. Francia, China, Brasil, Japón, Sudáfrica..." />
+            <div class="chip-row">
+              <button class="chip" onclick="setCountry('México')">México</button>
+              <button class="chip" onclick="setCountry('Francia')">Francia</button>
+              <button class="chip" onclick="setCountry('China')">China</button>
+              <button class="chip" onclick="setCountry('Estados Unidos')">EE.UU.</button>
+              <button class="chip" onclick="setCountry('Brasil')">Brasil</button>
+              <button class="chip" onclick="setCountry('Japón')">Japón</button>
+              <button class="chip" onclick="setCountry('Sudáfrica')">Sudáfrica</button>
+              <button class="chip" onclick="setCountry('Alemania')">Alemania</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label class="field-label" for="mun-topic" style="margin:0;">Tópico del Comité</label>
+              <button class="chip" style="background:var(--gold-100); border-color:var(--gold-400);" onclick="applySuggestedMUNTopic()">
+                Cargar tópico sugerido
+              </button>
+            </div>
+            <textarea id="mun-topic" rows="2">Regulación internacional del uso de sistemas de armas autónomas letales (LAWS) y responsabilidad estatal.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestañas de las 4 Herramientas MUN -->
+      <div class="subtabs-row">
+        <button id="mun-subtab-dossier" class="subtab-btn active" onclick="switchMUNSubtab('dossier')">
+          1. Dossier de Política Exterior
+        </button>
+        <button id="mun-subtab-paper" class="subtab-btn" onclick="switchMUNSubtab('paper')">
+          2. Papel de Posición (Position Paper)
+        </button>
+        <button id="mun-subtab-speech" class="subtab-btn" onclick="switchMUNSubtab('speech')">
+          3. Discurso Inicial + Reloj Oradores
+        </button>
+        <button id="mun-subtab-flow" class="subtab-btn" onclick="switchMUNSubtab('flow')">
+          4. Flow de Debate &amp; Protocolo
+        </button>
+      </div>
+
+      <!-- SUB-VISTA MUN 1: DOSSIER DE POLÍTICA EXTERIOR -->
+      <section id="mun-panel-dossier" class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h3 class="card-title" style="font-size:1.1rem;">Investigación Diplomática y Política Exterior</h3>
+            <p style="font-size:0.88rem; color:var(--slate-600); margin-top:4px;">
+              Analiza la postura histórica y actual del país sobre el tópico, tratados y resoluciones clave, aliados estratégicos, bloques regionales y líneas rojas diplomáticas.
+            </p>
+          </div>
+          <button id="btn-mun-dossier" class="btn btn-primary" onclick="generateMUNDossier()">
+            Investigar País y Tópico
+          </button>
+        </div>
+
+        <div id="mun-dossier-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag">Dossier Diplomático Oficial</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('mun-dossier-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Dossier MUN', 'Naciones Unidas', 'mun-dossier-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="mun-dossier-result" class="result-box"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA MUN 2: PAPEL DE POSICIÓN -->
+      <section id="mun-panel-paper" class="card hidden">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+          <div>
+            <h3 class="card-title" style="font-size:1.1rem;">Papel de Posición (Position Paper)</h3>
+            <p style="font-size:0.88rem; color:var(--slate-600); margin-top:4px;">
+              Genera un documento oficial en tercera persona (Antecedentes, Postura Nacional y Propuestas) o revisa tu propio borrador con criterios de Mesa Directiva.
+            </p>
+          </div>
+          <div style="display:flex; gap:6px; background:var(--slate-100); padding:4px; border-radius:10px; border:1px solid var(--slate-200);">
+            <button id="paper-mode-gen" class="btn btn-primary btn-sm" onclick="setPaperMode('generate')">Generar Borrador</button>
+            <button id="paper-mode-rev" class="btn btn-secondary btn-sm" style="border:none;" onclick="setPaperMode('review')">Revisar Mi Texto</button>
+          </div>
+        </div>
+
+        <div id="paper-review-input-wrap" class="hidden" style="margin-bottom:14px;">
+          <label class="field-label" for="mun-paper-draft">Pega tu borrador de Papel de Posición aquí</label>
+          <textarea id="mun-paper-draft" rows="6" placeholder="La delegación de México ante el Consejo de Seguridad reconoce la urgencia de abordar..."></textarea>
+        </div>
+
+        <button id="btn-mun-paper" class="btn btn-primary" onclick="processMUNPaper()">
+          Generar Papel de Posición Oficial
+        </button>
+
+        <div id="mun-paper-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag">Papel de Posición (Position Paper)</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('mun-paper-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Position Paper MUN', 'Naciones Unidas', 'mun-paper-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="mun-paper-result" class="result-box"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA MUN 3: DISCURSO INICIAL + CRONÓMETRO -->
+      <section id="mun-panel-speech" class="card hidden">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px;">
+          <div style="flex:1; min-width:260px;">
+            <h3 class="card-title" style="font-size:1.1rem;">Discurso Inicial (Lista de Oradores)</h3>
+            <p style="font-size:0.88rem; color:var(--slate-600); margin-top:4px;">
+              Redacta un discurso de apertura en tercera persona con gancho diplomático, postura nacional y llamado a la acción, y ensáyalo con el reloj de sala.
+            </p>
+          </div>
+
+          <!-- Cronómetro Configurable 1:00 / 1:30 -->
+          <div style="background:var(--navy-900); color:var(--white); padding:14px 18px; border-radius:14px; border:1px solid var(--navy-800); min-width:260px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--gold-300);">Reloj Oradores</span>
+              <div style="display:flex; gap:4px;">
+                <button id="mun-dur-60" class="btn btn-amber btn-sm" style="padding:3px 8px;" onclick="setMUNTimer(60)">1:00</button>
+                <button id="mun-dur-90" class="btn btn-secondary btn-sm" style="padding:3px 8px; background:var(--navy-800); color:var(--slate-300); border-color:var(--navy-700);" onclick="setMUNTimer(90)">1:30</button>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <span id="mun-clock" class="mono" style="font-size:1.9rem; font-weight:800;">01:00</span>
+              <div style="display:flex; gap:6px;">
+                <button id="mun-clock-btn" class="btn btn-emerald btn-sm" onclick="toggleMUNClock()">Iniciar</button>
+                <button class="btn btn-secondary btn-sm" style="background:var(--navy-800); color:var(--white); border-color:var(--navy-700);" onclick="resetMUNClock()">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:6px; background:var(--slate-100); padding:4px; border-radius:10px; border:1px solid var(--slate-200); width:fit-content; margin-bottom:14px;">
+          <button id="speech-mode-gen" class="btn btn-primary btn-sm" onclick="setSpeechMode('generate')">Redactar Discurso</button>
+          <button id="speech-mode-rev" class="btn btn-secondary btn-sm" style="border:none;" onclick="setSpeechMode('review')">Evaluar Mi Discurso</button>
+        </div>
+
+        <div id="speech-review-input-wrap" class="hidden" style="margin-bottom:14px;">
+          <label class="field-label" for="mun-speech-draft">Pega tu Discurso Inicial aquí</label>
+          <textarea id="mun-speech-draft" rows="5" placeholder="Honorable Mesa Directiva, distinguidos delegados..."></textarea>
+        </div>
+
+        <button id="btn-mun-speech" class="btn btn-primary" onclick="processMUNSpeech()">
+          Generar Discurso Inicial Protocolario
+        </button>
+
+        <div id="mun-speech-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag">Discurso de Apertura MUN</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('mun-speech-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Discurso Inicial MUN', 'Naciones Unidas', 'mun-speech-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="mun-speech-result" class="result-box"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA MUN 4: FLOW DE DEBATE Y PROTOCOLO PARLAMENTARIO -->
+      <section id="mun-panel-flow" class="card hidden">
+        <h3 class="card-title" style="font-size:1.1rem;">Flow de Debate y Protocolo Parlamentario</h3>
+        <p style="font-size:0.88rem; color:var(--slate-600); margin:4px 0 16px;">
+          Guiones listos para proponer mociones en micrófono, manejo de puntos parlamentarios y estrategias de negociación en Caucus Moderado e Inmoderado.
+        </p>
+
+        <div class="protocol-grid">
+          <div class="protocol-item">
+            <span class="result-tag">Caucus Moderado</span>
+            <h4>Debate Dirigido por Subtema</h4>
+            <p><em>"Honorable Mesa, moción para un Caucus Moderado de [10] minutos totales con tiempo por orador de [1] minuto, bajo el tema..."</em></p>
+          </div>
+          <div class="protocol-item">
+            <span class="result-tag" style="background:var(--emerald-100); color:#065f46;">Caucus Inmoderado</span>
+            <h4>Lobby y Redacción de Resoluciones</h4>
+            <p><em>"Moción para un Caucus Inmoderado de [15] minutos con el propósito de negociar bloques y redactar hojas de trabajo."</em></p>
+          </div>
+          <div class="protocol-item">
+            <span class="result-tag">Puntos y Réplica</span>
+            <h4>Intervenciones de Procedimiento</h4>
+            <p><strong>Orden:</strong> Error reglamentario. <strong>Privilegio:</strong> Comodidad/audio. <strong>Duda Parlamentaria:</strong> Consulta a la Mesa. <strong>Réplica:</strong> Ante ofensa directa.</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Escenarios Rápidos o Consulta Personalizada de Sala</label>
+          <div class="chip-row" style="margin-bottom:10px;">
+            <button class="chip" onclick="quickFlow('Mociones de Caucus Moderado y apertura de Lista de Oradores para impulsar nuestra agenda')">Mociones para abrir debate</button>
+            <button class="chip" onclick="quickFlow('Estrategia de Caucus Inmoderado, negociación de aliados y cláusulas operativas clave')">Liderar Caucus Inmoderado</button>
+            <button class="chip" onclick="quickFlow('Cómo ejercer Derecho de Réplica y defender nuestra soberanía ante ataques en sala')">Defensa y Derecho de Réplica</button>
+            <button class="chip" onclick="quickFlow('Guía paso a paso desde Lista de Oradores hasta votación de Proyecto de Resolución')">Flow completo de sesión</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="mun-flow-query" type="text" style="flex:1; min-width:240px;" placeholder="Describe qué ocurre en la sala o deja vacío para generar una estrategia integral..." />
+            <button id="btn-mun-flow" class="btn btn-primary" onclick="generateMUNFlow()">
+              Generar Estrategia de Flow
+            </button>
+          </div>
+        </div>
+
+        <div id="mun-flow-result-wrap" class="result-wrapper hidden">
+          <div class="result-toolbar">
+            <span class="result-tag">Hoja de Ruta Parlamentaria MUN</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyTextFrom('mun-flow-result')">Copiar</button>
+              <button class="btn btn-amber btn-sm" onclick="saveResultToNotebook('Flow de Debate MUN', 'Naciones Unidas', 'mun-flow-result')">Guardar en Cuaderno</button>
+            </div>
+          </div>
+          <div id="mun-flow-result" class="result-box"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- PANEL LATERAL: CUADERNO DE SESIÓN -->
+  <div id="notebook-drawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <strong style="font-size:1rem;">Cuaderno de Sesión</strong>
+          <p style="font-size:0.74rem; color:var(--slate-400);">Guarda, edita, descarga en .TXT o imprime tus notas</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="background:var(--navy-800); color:var(--white); border-color:var(--navy-700);" onclick="toggleNotebook(false)">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="drawer-tools">
+        <button class="btn btn-primary btn-sm" onclick="addBlankNote()">+ Nueva Nota Libre</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" onclick="exportNotebookTxt()">Descargar .TXT</button>
+          <button class="btn btn-emerald btn-sm" onclick="printNotebook()">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div id="notebook-items" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- ÁREA EXCLUSIVA PARA IMPRESIÓN -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- MODAL OPCIONAL: API KEY GRATUITA DE GOOGLE AI STUDIO -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="background:var(--navy-950); color:var(--white); padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.95rem;">Motor de Inteligencia Artificial (100% Gratuito)</strong>
+        <button onclick="closeSettingsModal()" style="background:none; border:none; color:var(--slate-400); font-size:1.2rem; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding:20px; font-size:0.86rem; color:var(--navy-800); line-height:1.55;">
+        <p style="margin-bottom:10px;">
+          Esta aplicación ya incluye un <strong>Motor Analítico Offline integrado</strong> que funciona gratis sin límites ni internet.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong>Opcional:</strong> Si deseas conectar además el nivel gratuito de Google AI Studio (<strong>gemini-2.5-flash</strong>, sin tarjeta de crédito), puedes obtener una clave gratis en <em>aistudio.google.com</em> y pegarla aquí:
+        </p>
+        <label class="field-label" for="optional-api-key">API Key Gratuita de Google AI Studio (Opcional)</label>
+        <input id="optional-api-key" type="password" placeholder="AIzaSy... (dejar vacío para usar Motor Offline)" />
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+          <button class="btn btn-secondary btn-sm" onclick="closeSettingsModal()">Cancelar</button>
+          <button class="btn btn-primary btn-sm" onclick="saveOptionalApiKey()">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Entrenador de Debate · Aplicación 100% Gratuita y Autocontenida · Parlamento Británico (BP) y Modelo de Naciones Unidas (MUN)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // BANCO DE CONOCIMIENTO DE PARLAMENTO BRITÁNICO Y LOS 18 COMITÉS DE MUN
+    // =========================================================================
+    const BP_CHAMBERS = [
+      {
+        id: 'AG',
+        short: 'AG / OG',
+        name: 'Alta de Gobierno',
+        roles: 'Primer Ministro (PM) y Viceprimer Ministro (VPM)',
+        duty: 'Definir la moción de forma justa, caracterizar el estatus quo, presentar el mecanismo (si aplica) y construir los pilares centrales a favor.'
+      },
+      {
+        id: 'AO',
+        short: 'AO / OO',
+        name: 'Alta de Oposición',
+        roles: 'Líder de la Oposición (LO) y Vicelíder (VLO)',
+        duty: 'Refutar directamente el caso de AG, defender el estatus quo o presentar contramodelo y establecer la línea argumental central en contra.'
+      },
+      {
+        id: 'BG',
+        short: 'BG / CG',
+        name: 'Baja de Gobierno',
+        roles: 'Extensionista de Gobierno (EG) y Látigo de Gobierno (LG)',
+        duty: 'Aportar una EXTENSIÓN nueva y decisiva sin contradecir a AG. El Látigo sintetiza la ronda y NO puede traer argumentos nuevos.'
+      },
+      {
+        id: 'BO',
+        short: 'BO / CO',
+        name: 'Baja de Oposición',
+        roles: 'Extensionista de Oposición (EO) y Látigo de Oposición (LO)',
+        duty: 'Presentar una EXTENSIÓN opuesta nueva que supere a AO y derrote a todo Gobierno. El Látigo compara bancadas sin material nuevo.'
+      }
+    ];
+
+    const BP_MOTIONS = [
+      { cat: 'tecnologia', text: 'Esta Casa lamenta la comercialización de la exploración espacial por parte de empresas privadas.' },
+      { cat: 'tecnologia', text: 'Esta Casa impondría una moratoria internacional vinculante al desarrollo de sistemas de inteligencia artificial general más potentes que los modelos actuales.' },
+      { cat: 'economia', text: 'Esta Casa reemplazaría los programas tradicionales de asistencia social por una Renta Básica Universal incondicional.' },
+      { cat: 'economia', text: 'Esta Casa prohibiría a los grandes fondos de inversión institucionales comprar viviendas residenciales.' },
+      { cat: 'politica', text: 'Esta Casa cree que los países democráticos deberían implementar el voto obligatorio con sanciones administrativas por abstención.' },
+      { cat: 'politica', text: 'Esta Casa lamenta la creciente judicialización de las decisiones políticas en las democracias contemporáneas.' },
+      { cat: 'etica', text: 'Esta Casa cree que los museos occidentales deben restituir incondicionalmente todos los bienes culturales adquiridos durante la época colonial.' },
+      { cat: 'etica', text: 'Esta Casa lamenta la narrativa social de la meritocracia extrema como criterio único de éxito individual.' },
+      { cat: 'rrii', text: 'Esta Casa cree que la Unión Europea debería conformar un ejército unificado independiente de la OTAN.' },
+      { cat: 'rrii', text: 'Esta Casa cree que los Estados en desarrollo deben priorizar el crecimiento industrial nacional por encima de los compromisos vinculantes de reducción de emisiones.' }
+    ];
+
+    const MUN_COMMITTEES = [
+      { id: 'CSNU', name: '1. Consejo de Seguridad (CSNU / UNSC)', focus: 'Paz y seguridad internacionales, resoluciones vinculantes bajo el Capítulo VII, sanciones y operaciones de mantenimiento de la paz.', topic: 'Regulación internacional del uso de sistemas de armas autónomas letales (LAWS) y responsabilidad estatal.' },
+      { id: 'DISEC', name: '2. Primera Comisión: Desarme y Seguridad Internacional (DISEC)', focus: 'Desarme global, no proliferación nuclear, control de armas convencionales y seguridad en el espacio ultraterrestre.', topic: 'Prevención de una carrera armamentista en el espacio ultraterrestre y protección de infraestructura satelital.' },
+      { id: 'ECOFIN', name: '3. Segunda Comisión: Asuntos Económicos y Financieros (ECOFIN)', focus: 'Macroeconomía global, deuda soberana, arquitectura financiera internacional y financiamiento para el desarrollo.', topic: 'Reestructuración de la deuda soberana en economías en desarrollo frente a crisis climáticas y financieras.' },
+      { id: 'SOCHUM', name: '4. Tercera Comisión: Asuntos Sociales, Humanitarios y Culturales (SOCHUM)', focus: 'Derechos sociales, protección de grupos vulnerables, libertad de expresión y prevención transnacional del delito.', topic: 'Protección de los derechos digitales, privacidad y libertad de expresión frente a tecnologías de vigilancia masiva.' },
+      { id: 'SPECPOL', name: '5. Cuarta Comisión: Política Especial y de Descolonización (SPECPOL)', focus: 'Territorios no autónomos, revisión de operaciones de paz, refugiados palestinos y usos pacíficos del espacio.', topic: 'Autodeterminación, gobernanza y descolonización en territorios insulares no autónomos.' },
+      { id: 'QUINTA', name: '6. Quinta Comisión: Asuntos Administrativos y de Presupuesto', focus: 'Presupuesto ordinario de la ONU, escala de cuotas de Estados miembros y financiamiento de misiones de paz.', topic: 'Reforma de la escala de cuotas y sostenibilidad financiera de las operaciones de mantenimiento de la paz.' },
+      { id: 'SEXTA', name: '7. Sexta Comisión: Jurídica (Legal)', focus: 'Codificación del derecho internacional público, responsabilidad internacional de los Estados y jurisdicción universal.', topic: 'Alcance jurídico de la jurisdicción universal y responsabilidad estatal por daños transfronterizos.' },
+      { id: 'ECOSOC', name: '8. Consejo Económico y Social (ECOSOC)', focus: 'Coordinación de los Objetivos de Desarrollo Sostenible (ODS), cooperación económica y políticas sociales.', topic: 'Aceleración de la Agenda 2030 mediante financiamiento verde y transferencia de tecnología limpia.' },
+      { id: 'CDH', name: '9. Consejo de Derechos Humanos (CDH / UNHRC)', focus: 'Promoción y protección universal de los derechos humanos, Examen Periódico Universal y procedimientos especiales.', topic: 'Impacto de los algoritmos de inteligencia artificial y reconocimiento facial en la no discriminación.' },
+      { id: 'PNUMA', name: '10. Programa de la ONU para el Medio Ambiente (PNUMA / UNEP)', focus: 'Cambio climático, pérdida de biodiversidad, contaminación por plásticos y gobernanza ambiental internacional.', topic: 'Implementación vinculante del Tratado Global contra la Contaminación por Plásticos y economía circular.' },
+      { id: 'OMS', name: '11. Organización Mundial de la Salud (OMS / WHO)', focus: 'Salud pública global, preparación ante emergencias sanitarias, acceso equitativo a vacunas y salud mental.', topic: 'Fortalecimiento del Acuerdo Internacional sobre Pandemias y acceso equitativo a insumos médicos.' },
+      { id: 'ACNUR', name: '12. Alto Comisionado de la ONU para los Refugiados (ACNUR / UNHCR)', focus: 'Protección internacional de refugiados, solicitantes de asilo, personas apátridas y desplazados internos.', topic: 'Marco de protección humanitaria y estatus jurídico para personas desplazadas por desastres climáticos.' },
+      { id: 'UNWOMEN', name: '13. ONU Mujeres (UN Women)', focus: 'Igualdad de género, autonomía económica de las mujeres y erradicación de todas las formas de violencia de género.', topic: 'Cierre de la brecha salarial digital y participación plena de las mujeres en sectores STEM e IA.' },
+      { id: 'UNICEF', name: '14. Fondo de las Naciones Unidas para la Infancia (UNICEF)', focus: 'Derechos de la infancia, educación en emergencias, nutrición y protección infantil contra la explotación.', topic: 'Garantía del derecho a la educación y protección de la infancia en zonas de conflicto armado prolongado.' },
+      { id: 'UNESCO', name: '15. Organización de la ONU para la Educación, la Ciencia y la Cultura (UNESCO)', focus: 'Patrimonio cultural y natural, ética de la ciencia y la IA, libertad de prensa y educación de calidad.', topic: 'Salvaguardia del patrimonio cultural inmaterial y sitios históricos frente al cambio climático y conflictos.' },
+      { id: 'CIJ', name: '16. Corte Internacional de Justicia (CIJ / ICJ)', focus: 'Solución judicial de controversias jurídicas entre Estados y emisión de opiniones consultivas.', topic: 'Obligaciones jurídicas de los Estados en materia de cambio climático y reparación de daños ambientales.' },
+      { id: 'OEA', name: '17. Organización de los Estados Americanos (OEA)', focus: 'Democracia hemisférica, derechos humanos en las Américas, seguridad multidimensional y desarrollo integral.', topic: 'Cooperación hemisférica contra el crimen organizado transnacional y el tráfico ilícito de armas.' },
+      { id: 'UE_OTAN', name: '18. Unión Europea (UE) / OTAN (Comité Regional y de Crisis)', focus: 'Integración europea, política exterior y de seguridad común, defensa colectiva y respuesta a amenazas híbridas.', topic: 'Autonomía estratégica europea, seguridad energética y ciberdefensa colectiva ante amenazas híbridas.' }
+    ];
+
+    const COUNTRY_DB = {
+      'mexico': {
+        bloc: 'CELAC, G20, T-MEC, Alianza del Pacífico y Grupo de los 77',
+        allies: 'Brasil, Chile, Colombia, Argentina, España, Canadá y Estados miembros de CELAC',
+        principles: 'Principios constitucionales de política exterior (Art. 89): autodeterminación de los pueblos, no intervención, solución pacífica de controversias, proscripción de la amenaza o el uso de la fuerza y cooperación internacional para el desarrollo.',
+        redLines: 'Injerencia externa en jurisdicción nacional, intervenciones militares unilaterales o medidas coercitivas que vulneren la soberanía y los derechos humanos de las personas migrantes.'
+      },
+      'francia': {
+        bloc: 'Unión Europea, OTAN, G7 y Miembro Permanente del Consejo de Seguridad (P5)',
+        allies: 'Alemania, Reino Unido, Estados Unidos, Japón, Canadá y Estados miembros de la Unión Europea',
+        principles: 'Multilateralismo eficaz, autonomía estratégica europea, derecho internacional humanitario, transición ecológica y defensa universal de los derechos humanos.',
+        redLines: 'Debilitamiento del derecho de veto sin reforma integral o tratados sin mecanismos verificables de cumplimiento.'
+      },
+      'china': {
+        bloc: 'BRICS+, Grupo de los 77 + China, OCS y Miembro Permanente del CSNU (P5)',
+        allies: 'Rusia, Brasil, Sudáfrica, Pakistán, Kazajistán y socios de la Iniciativa de la Franja y la Ruta',
+        principles: 'Cinco Principios de Coexistencia Pacífica: respeto mutuo a la soberanía e integridad territorial, no agresión, no injerencia en asuntos internos, igualdad y desarrollo compartido.',
+        redLines: 'Sanciones unilaterales fuera del Consejo de Seguridad, intervencionismo sin consentimiento estatal o condicionamientos políticos.'
+      },
+      'estados unidos': {
+        bloc: 'OTAN, G7, AUKUS, OEA y Miembro Permanente del Consejo de Seguridad (P5)',
+        allies: 'Reino Unido, Francia, Alemania, Japón, Corea del Sur, Australia y Canadá',
+        principles: 'Orden internacional basado en reglas, seguridad colectiva, innovación liderada por el sector privado y fortalecimiento de alianzas democráticas.',
+        redLines: 'Tratados vinculantes que limiten la capacidad de disuasión estratégica nacional o tribunales supranacionales con jurisdicción obligatoria sobre personal estadounidense.'
+      },
+      'brasil': {
+        bloc: 'BRICS+, MERCOSUR, CELAC, G20 y Grupo de los 77',
+        allies: 'Argentina, Sudáfrica, India, México, Chile y países en desarrollo del Sur Global',
+        principles: 'Diplomacia de consenso, reforma de la gobernanza global, justicia climática bajo el principio de responsabilidades comunes pero diferenciadas y cooperación Sur-Sur.',
+        redLines: 'Barreras comerciales proteccionistas disfrazadas de criterios ambientales o cuestionamientos a la soberanía sobre recursos estratégicos.'
+      },
+      'japon': {
+        bloc: 'G7, G4, APEC y Grupo de Asia-Pacífico',
+        allies: 'Estados Unidos, Corea del Sur, Australia, Unión Europea e India',
+        principles: 'Seguridad humana, diplomacia preventiva, desarme nuclear gradual y verificable, estado de derecho marítimo e innovación tecnológica sostenible.',
+        redLines: 'Proliferación nuclear o balística en Asia Oriental y alteración unilateral del estatus quo por la fuerza.'
+      },
+      'sudafrica': {
+        bloc: 'Unión Africana (UA), BRICS+, SADC y Grupo de los 77',
+        allies: 'Nigeria, Kenia, Brasil, India, China y Estados miembros de la Unión Africana',
+        principles: 'Soluciones africanas para problemas africanos, justicia restaurativa, equidad en el acceso a financiamiento y tecnología para países en desarrollo.',
+        redLines: 'Doble estándar en el derecho internacional y exclusión del Sur Global en la gobernanza financiera y tecnológica.'
+      },
+      'alemania': {
+        bloc: 'Unión Europea, OTAN, G7 y G4',
+        allies: 'Francia, Países Bajos, Estados Unidos, Japón y socios de la Unión Europea',
+        principles: 'Diplomacia multilateral basada en el derecho internacional, transición energética sostenible, cooperación al desarrollo y defensa de las instituciones democráticas.',
+        redLines: 'Fragmentación del mercado único europeo o incumplimiento de compromisos climáticos y de derechos humanos.'
+      }
+    };
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      chamberId: 'AG',
+      bpSeconds: 0,
+      bpRunning: false,
+      bpInterval: null,
+      bpBell: true,
+      munCommitteeId: 'CSNU',
+      paperMode: 'generate',
+      speechMode: 'generate',
+      munDuration: 60,
+      munLeft: 60,
+      munRunning: false,
+      munInterval: null,
+      notebook: []
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ed_notebook_v2') || '[]');
+        if (Array.isArray(saved)) state.notebook = saved;
+      } catch (e) {}
+      renderChambers();
+      renderCommitteeSelect();
+      renderNotebook();
+      updateAIModeBadge();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // =========================================================================
+    // CAMPANA SONORA (WEB AUDIO API PURA)
+    // =========================================================================
+    function ringBell(times = 1) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        for (let i = 0; i < times; i++) {
+          const start = ctx.currentTime + i * 0.36;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, start);
+          osc.frequency.exponentialRampToValueAtTime(440, start + 0.55);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.28, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.7);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN PRINCIPAL
+    // =========================================================================
+    function switchModule(mod) {
+      const isBP = mod === 'BP';
+      document.getElementById('nav-bp').classList.toggle('active', isBP);
+      document.getElementById('nav-mun').classList.toggle('active', !isBP);
+      document.getElementById('module-bp').classList.toggle('hidden', !isBP);
+      document.getElementById('module-mun').classList.toggle('hidden', isBP);
+    }
+
+    // =========================================================================
+    // PARLAMENTO BRITÁNICO (BP)
+    // =========================================================================
+    function renderChambers() {
+      const container = document.getElementById('bp-chambers');
+      container.innerHTML = BP_CHAMBERS.map(c => {
+        const sel = c.id === state.chamberId;
+        return `
+          <button type="button" class="chamber-card ${sel ? 'selected' : ''}" onclick="selectChamber('${c.id}')">
+            <div>
+              <span class="chamber-badge">${c.short}</span>
+              <div class="chamber-name">${c.name}</div>
+              <div class="chamber-roles">${c.roles}</div>
+            </div>
+            <p class="chamber-duty">${c.duty}</p>
+          </button>
+        `;
+      }).join('');
+      const active = BP_CHAMBERS.find(c => c.id === state.chamberId);
+      document.getElementById('bp-prep-title').textContent = `Preparación Estratégica: ${active.name} (${active.short})`;
+    }
+
+    function selectChamber(id) {
+      state.chamberId = id;
+      renderChambers();
+    }
+
+    function pickRandomMotion() {
+      const cat = document.getElementById('bp-topic-cat').value;
+      const pool = cat === 'all' ? BP_MOTIONS : BP_MOTIONS.filter(m => m.cat === cat);
+      const current = document.getElementById('bp-motion').value.trim();
+      let item = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && item.text === current) {
+        item = pool[(pool.indexOf(item) + 1) % pool.length];
+      }
+      document.getElementById('bp-motion').value = item.text;
+      showToast('Nueva moción oficial cargada');
+    }
+
+    // Cronómetro 7:00 BP
+    function toggleBPBell() {
+      state.bpBell = !state.bpBell;
+      document.getElementById('bp-bell-toggle').textContent = state.bpBell ? 'Campana: Activada' : 'Campana: Silenciada';
+    }
+
+    function toggleBPClock() {
+      state.bpRunning = !state.bpRunning;
+      const btn = document.getElementById('bp-clock-btn');
+      if (state.bpRunning) {
+        btn.textContent = 'Pausar';
+        btn.className = 'btn btn-amber';
+        state.bpInterval = setInterval(() => {
+          state.bpSeconds += 1;
+          refreshBPClock();
+        }, 1000);
+      } else {
+        clearInterval(state.bpInterval);
+        btn.textContent = 'Reanudar';
+        btn.className = 'btn btn-emerald';
+      }
+    }
+
+    function resetBPClock() {
+      clearInterval(state.bpInterval);
+      state.bpRunning = false;
+      state.bpSeconds = 0;
+      const btn = document.getElementById('bp-clock-btn');
+      btn.textContent = 'Iniciar Discurso';
+      btn.className = 'btn btn-emerald';
+      document.getElementById('bp-clock-alert').classList.add('hidden');
+      refreshBPClock();
+    }
+
+    function refreshBPClock() {
+      const s = state.bpSeconds;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      document.getElementById('bp-clock').textContent = `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      document.getElementById('bp-progress').style.width = `${Math.min(100, (s / 420) * 100)}%`;
+
+      const pill = document.getElementById('bp-poi-status');
+      const alertEl = document.getElementById('bp-clock-alert');
+
+      if (s < 60) {
+        pill.className = 'poi-pill';
+        pill.textContent = 'Tiempo Protegido Inicial (0:00 – 1:00) · Sin POIs';
+      } else if (s < 360) {
+        pill.className = 'poi-pill open';
+        pill.textContent = 'Tiempo Abierto (1:00 – 6:00) · ¡Puntos de Información (POIs) Permitidos!';
+      } else if (s < 420) {
+        pill.className = 'poi-pill';
+        pill.textContent = 'Tiempo Protegido Final (6:00 – 7:00) · Sin POIs';
+      } else {
+        pill.className = 'poi-pill over';
+        pill.textContent = s <= 435 ? '07:00 Tiempo Cumplido · 15 segundos de gracia' : '07:15 Tiempo de Gracia Agotado';
+      }
+
+      if (s === 60) {
+        if (state.bpBell) ringBell(1);
+        alertEl.textContent = '1:00 — Fin de tiempo protegido. Ya se pueden ofrecer Puntos de Información (POIs).';
+        alertEl.classList.remove('hidden');
+      } else if (s === 360) {
+        if (state.bpBell) ringBell(1);
+        alertEl.textContent = '6:00 — Inicio de tiempo protegido final. Ya NO se permiten POIs.';
+        alertEl.classList.remove('hidden');
+      } else if (s === 420) {
+        if (state.bpBell) ringBell(2);
+        alertEl.textContent = '7:00 — Tiempo cumplido. Dispones de 15 segundos de gracia para cerrar tu intervención.';
+        alertEl.classList.remove('hidden');
+      } else if (s === 435) {
+        if (state.bpBell) ringBell(3);
+        alertEl.textContent = '7:15 — Tiempo excedido. El panel de adjudicación deja de tomar notas.';
+        alertEl.classList.remove('hidden');
+      }
+    }
+
+    function switchBPSubtab(tab) {
+      const isPrep = tab === 'prep';
+      document.getElementById('bp-subtab-prep').classList.toggle('active', isPrep);
+      document.getElementById('bp-subtab-judge').classList.toggle('active', !isPrep);
+      document.getElementById('bp-panel-prep').classList.toggle('hidden', !isPrep);
+      document.getElementById('bp-panel-judge').classList.toggle('hidden', isPrep);
+    }
+
+    // =========================================================================
+    // MOTOR INTELIGENTE HÍBRIDO (OFFLINE SIEMPRE DISPONIBLE + GEMINI OPCIONAL)
+    // =========================================================================
+    async function executeAnalysis(prompt, systemPrompt, offlineBuilder, btnId) {
+      const btn = document.getElementById(btnId);
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Analizando...';
+
+      const key = localStorage.getItem('ed_gemini_free_key');
+      try {
+        if (key) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+          if (!res.ok) throw new Error('Error API');
+          const data = await res.json();
+          const txt = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!txt) throw new Error('Sin texto');
+          return markdownToHtml(txt);
+        }
+        return offlineBuilder();
+      } catch (e) {
+        return offlineBuilder();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    function markdownToHtml(md) {
+      const lines = md.split('\n');
+      let out = '';
+      let listOpen = false;
+      const fmt = s => s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+      lines.forEach(line => {
+        const t = line.trim();
+        if (!t) {
+          if (listOpen) { out += '</ul>'; listOpen = false; }
+          return;
+        }
+        if (t.startsWith('### ')) {
+          if (listOpen) { out += '</ul>'; listOpen = false; }
+          out += `<h4>${fmt(t.slice(4))}</h4>`;
+        } else if (t.startsWith('## ')) {
+          if (listOpen) { out += '</ul>'; listOpen = false; }
+          out += `<h3>${fmt(t.slice(3))}</h3>`;
+        } else if (/^([-*•]|\d+\.)\s+/.test(t)) {
+          if (!listOpen) { out += '<ul>'; listOpen = true; }
+          out += `<li>${fmt(t.replace(/^([-*•]|\d+\.)\s+/, ''))}</li>`;
+        } else {
+          if (listOpen) { out += '</ul>'; listOpen = false; }
+          out += `<p>${fmt(t)}</p>`;
+        }
+      });
+      if (listOpen) out += '</ul>';
+      return out;
+    }
+
+    // Extraer tema núcleo de la moción para personalizar el motor offline
+    function extractMotionCore(motion) {
+      return motion
+        .replace(/^Esta Casa (cree que|lamenta|apoya|prohibiría|reemplazaría|impondría)\s*/i, '')
+        .replace(/\.$/, '')
+        .trim();
+    }
+
+    async function generateBPPrep() {
+      const motion = document.getElementById('bp-motion').value.trim();
+      if (!motion) { showToast('Escribe una moción primero'); return; }
+      const chamber = BP_CHAMBERS.find(c => c.id === state.chamberId);
+      const notes = document.getElementById('bp-prep-notes').value.trim();
+
+      const prompt = `Moción: "${motion}". Bancada: ${chamber.name} (${chamber.short}). Roles: ${chamber.roles}. Deber: ${chamber.duty}. ${notes ? 'Enfoque: ' + notes : ''}. Elabora: 1) Definición y encuadre del estatus quo; 2) Carga de la prueba y métrica de impacto; 3) 3 argumentos en formato AREL (si es Cámara Baja, explica por qué es extensión nueva); 4) Refutaciones a la cámara contraria y 3 POIs.`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres Jefe de Adjudicación en torneos internacionales de debate Parlamento Británico (CMUDE).',
+        () => buildOfflineBPPrep(motion, chamber, notes),
+        'btn-bp-prep'
+      );
+
+      document.getElementById('bp-prep-result').innerHTML = html;
+      document.getElementById('bp-prep-result-wrap').classList.remove('hidden');
+      showToast(`Casefile generado para ${chamber.short}`);
+    }
+
+    function buildOfflineBPPrep(motion, chamber, notes) {
+      const core = extractMotionCore(motion);
+      const isGov = chamber.id === 'AG' || chamber.id === 'BG';
+      const isLower = chamber.id === 'BG' || chamber.id === 'BO';
+
+      return `
+        <h3>1. Definición, Estatus Quo y Carga de la Prueba (${chamber.short})</h3>
+        <p><strong>Moción:</strong> "${motion}"</p>
+        <ul>
+          <li><strong>Caracterización del Estatus Quo:</strong> Actualmente, respecto a <em>${core}</em>, existen incentivos asimétricos donde los actores con mayor poder económico o institucional maximizan beneficios inmediatos mientras trasladan los costos sociales a la mayoría de la población.</li>
+          <li><strong>Carga de la Prueba de ${chamber.name}:</strong> ${isGov
+            ? `Probar que el estado actual respecto a "${core}" genera daños estructurales inevitables y que la postura de Gobierno corrige esa falla de raíz.`
+            : `Probar que la postura de Gobierno sobre "${core}" produce efectos colaterales más graves (ineficiencia, pérdida de libertades o incentivos perversos) que el estatus quo.`}</li>
+          <li><strong>Métrica de Impacto Principal:</strong> Bienestar neto de los grupos más vulnerables y sostenibilidad institucional a mediano y largo plazo.</li>
+          ${isLower ? `<li><strong>Estrategia de Extensión (${chamber.short}):</strong> Mientras la Cámara Alta debatirá los efectos inmediatos y visibles de <em>${core}</em>, nuestra extensión abrirá un eje nuevo centrado en los <strong>incentivos sistémicos de largo plazo y los actores silenciosos afectados</strong>, superando el choque inicial sin contradecir a nuestra Alta.</li>` : ''}
+          ${notes ? `<li><strong>Enfoque solicitado:</strong> ${notes}</li>` : ''}
+        </ul>
+
+        <h3>2. Tres Argumentos Estructurales (Formato AREL)</h3>
+
+        <h4>Argumento 1: ${isGov ? 'Corrección de Fallas Sistémicas y Protección del Interés Público' : 'Preservación de Eficiencia, Innovación y Capacidad de Adaptación'}</h4>
+        <ul>
+          <li><strong>Afirmación:</strong> La postura de ${chamber.name} frente a <em>${core}</em> garantiza resultados más justos y estables.</li>
+          <li><strong>Razonamiento (Mecanismo):</strong> ${isGov
+            ? 'Cuando no existen límites claros, los actores dominantes priorizan su rentabilidad privada sobre los bienes públicos esenciales. Al modificar las reglas de incentivo, se internalizan los costos sociales.'
+            : 'Las prohibiciones o intervenciones rígidas eliminan la competencia y la asignación eficiente de recursos, creando cuellos de botella burocráticos y desincentivando la inversión y el progreso técnico.'}</li>
+          <li><strong>Evidencia / Ilustración:</strong> La experiencia comparada en sectores regulados demuestra que los marcos equilibrados evitan tanto el abuso monopólico como la parálisis institucional.</li>
+          <li><strong>Link de Impacto:</strong> Esto se traduce en beneficios tangibles para la ciudadanía general, superando en magnitud y probabilidad los beneficios marginales de la bancada contraria.</li>
+        </ul>
+
+        <h4>Argumento 2: Distribución Equitativa de Riesgos y Beneficios</h4>
+        <ul>
+          <li><strong>Afirmación:</strong> El modelo defendido por ${chamber.name} evita que los sectores con menor capacidad de defensa paguen los costos del sistema.</li>
+          <li><strong>Razonamiento:</strong> Los grupos vulnerables carecen de capital político o financiero para protegerse individualmente frente a las externalidades de <em>${core}</em>.</li>
+          <li><strong>Link de Impacto:</strong> Bajo cualquier métrica de justicia distributiva, proteger a quienes tienen menos margen de recuperación tiene prioridad moral en este debate.</li>
+        </ul>
+
+        <h4>Argumento 3 (${isLower ? 'Extensión Decisiva de Cámara Baja' : 'Legitimidad Institucional'}): Gobernanza y Confianza Democrática</h4>
+        <ul>
+          <li><strong>Afirmación:</strong> Nuestra postura fortalece la legitimidad de las instituciones encargadas de supervisar <em>${core}</em>.</li>
+          <li><strong>Razonamiento:</strong> Cuando las reglas son transparentes y predecibles, se reduce la captura regulatoria y aumenta la cooperación social.</li>
+          <li><strong>Link de Impacto:</strong> Sin legitimidad institucional, cualquier solución técnica fracasa en su implementación práctica.</li>
+        </ul>
+
+        <h3>3. Refutación Esperada y Puntos de Información (POIs)</h3>
+        <ul>
+          <li><strong>Refutación a la cámara contraria:</strong> La bancada rival asumirá un escenario idealizado donde los actores actúan con buena fe perfecta; en el mundo real, los incentivos económicos y políticos llevan al resultado que probamos.</li>
+          <li><strong>POI 1 (Para Cámara Contraria):</strong> <em>"¿Cómo garantiza su bancada que los beneficios que prometen respecto a ${core} no queden concentrados exclusivamente en una minoría privilegiada?"</em></li>
+          <li><strong>POI 2 (Ponderación de daños):</strong> <em>"Incluso aceptando su mejor caso, ¿por qué ese beneficio es más importante que el daño irreversible que probamos sobre los grupos vulnerables?"</em></li>
+        </ul>
+      `;
+    }
+
+    async function evaluateBPArgument() {
+      const motion = document.getElementById('bp-motion').value.trim();
+      const arg = document.getElementById('bp-arg-text').value.trim();
+      if (!motion || arg.length < 20) {
+        showToast('Ingresa la moción y un argumento completo para evaluar');
+        return;
+      }
+      const chamber = BP_CHAMBERS.find(c => c.id === state.chamberId);
+      const pos = document.getElementById('bp-speaker-pos').value;
+
+      const prompt = `Actúa como Juez Principal de Parlamento Británico (escala 50-100). Evalúa este argumento de ${chamber.name} (${pos}) sobre "${motion}":\n\n"${arg}"\n\nIncluye: 1) Puntaje numérico y banda; 2) Evaluación AREL (Afirmación, Razonamiento, Evidencia, Link); 3) Cumplimiento del rol de cámara; 4) Falacias o saltos lógicos detectados y consejos de mejora.`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres Juez Principal (Chair) de Parlamento Británico. Evalúas bajo el manual oficial de adjudicación.',
+        () => buildOfflineBPJudge(motion, chamber, pos, arg),
+        'btn-bp-judge'
+      );
+
+      document.getElementById('bp-judge-result').innerHTML = html;
+      document.getElementById('bp-judge-result-wrap').classList.remove('hidden');
+      showToast('Adjudicación completada');
+    }
+
+    function buildOfflineBPJudge(motion, chamber, pos, arg) {
+      const lower = arg.toLowerCase();
+      const words = arg.split(/\s+/).length;
+      const hasClaim = words >= 12;
+      const hasMech = /(porque|debido a|ya que|incentivo|mecanismo|genera|provoca|conduce)/.test(lower);
+      const hasEv = /(ejemplo|datos|estudio|caso|evidencia|historia|países|actualmente)/.test(lower);
+      const hasImpact = /(impacto|por lo tanto|consecuencia|bienestar|vulnerables|importa|crucial|gana)/.test(lower);
+      const isWhip = pos.toLowerCase().includes('látigo') && (chamber.id === 'BG' || chamber.id === 'BO');
+
+      let score = 70;
+      if (words > 40) score += 2;
+      if (words > 85) score += 2;
+      if (hasMech) score += 4;
+      if (hasEv) score += 2;
+      if (hasImpact) score += 3;
+      score = Math.min(86, score);
+
+      const band = score >= 80
+        ? 'Excelente / Nivel de Ronda Eliminatoria (Break)'
+        : score >= 75
+        ? 'Competente / Sólido (Promedio Alto de Torneo)'
+        : 'En Desarrollo / Requiere Mayor Mecanización Causal';
+
+      return `
+        <div class="score-banner">
+          <div>
+            <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold-300); font-weight:800;">Puntaje Oficial de Orador (Escala BP 50–100)</span>
+            <div class="score-num">${score} pts <span style="font-size:0.85rem; font-weight:500; color:var(--slate-300);">— ${band}</span></div>
+          </div>
+          <span class="chamber-badge" style="margin:0;">${chamber.short} · ${pos}</span>
+        </div>
+
+        <h3>1. Análisis Estructural AREL</h3>
+        <ul>
+          <li><strong>Afirmación (Claim):</strong> ${hasClaim ? 'Clara. Se identifica la tesis central vinculada con la moción.' : 'Muy breve. Enuncia en una oración contundente qué vas a probar.'}</li>
+          <li><strong>Razonamiento (Mecanismo Causal):</strong> ${hasMech ? 'Presente. Utilizas nexos causales para explicar por qué ocurre el fenómeno, aunque puedes profundizar en los incentivos de cada actor.' : 'Salto lógico detectado: Faltan conectores explicativos ("porque", "esto incentiva que..."). En BP, afirmar algo sin explicar el mecanismo paso a paso no persuade al panel.'}</li>
+          <li><strong>Evidencia / Ejemplificación:</strong> ${hasEv ? 'Adecuada. Incluyes referencias que aterrizan el argumento en la realidad.' : 'Ausente. Añade un ejemplo real, precedente histórico o analogía para dar plausibilidad empírica.'}</li>
+          <li><strong>Link de Impacto (Weighing):</strong> ${hasImpact ? 'Correcto. Conectas el razonamiento con un impacto tangible.' : 'Débil. Explica explícitamente por qué este impacto pesa más que el mejor argumento de la cámara contraria.'}</li>
+        </ul>
+
+        <h3>2. Cumplimiento de Rol de Bancada (${chamber.name})</h3>
+        <p>
+          ${(chamber.id === 'BG' || chamber.id === 'BO')
+            ? '<strong>Atención Cámara Baja:</strong> Asegúrate de dedicar los primeros 30 segundos a diferenciar explícitamente por qué este material es una <em>extensión nueva</em> frente a tu Cámara Alta. ' + (isWhip ? 'Si intervienes como Látigo, recuerda resumir por puntos de choque sin introducir argumentos constructivos nuevos.' : '')
+            : '<strong>Rol Cámara Alta:</strong> Tu objetivo es fijar el terreno del debate. Blinda tu premisa principal para evitar que tu Cámara Baja te supere con un mejor análisis causal.'}
+        </p>
+
+        <h3>3. Consejos Concretos para Elevar el Puntaje (+80 pts)</h3>
+        <ul>
+          <li><strong>Evita la falacia del hombre de paja:</strong> Refuta la versión más fuerte del argumento rival antes de presentar tu ponderación.</li>
+          <li><strong>Cierra con métrica comparativa:</strong> Usa la fórmula <em>"Incluso si la otra bancada tuviera razón en X, nuestro impacto en Y es más probable, más severo y afecta a personas más vulnerables"</em>.</li>
+        </ul>
+      `;
+    }
+
+    // =========================================================================
+    // MODELO DE NACIONES UNIDAS (MUN)
+    // =========================================================================
+    function renderCommitteeSelect() {
+      const sel = document.getElementById('mun-committee');
+      sel.innerHTML = MUN_COMMITTEES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      handleCommitteeSelect();
+    }
+
+    function handleCommitteeSelect() {
+      const id = document.getElementById('mun-committee').value;
+      state.munCommitteeId = id;
+      const com = MUN_COMMITTEES.find(c => c.id === id);
+      if (com) {
+        document.getElementById('mun-committee-info').textContent = com.focus;
+      }
+    }
+
+    function setCountry(name) {
+      document.getElementById('mun-country').value = name;
+    }
+
+    function applySuggestedMUNTopic() {
+      const com = MUN_COMMITTEES.find(c => c.id === state.munCommitteeId);
+      if (com) {
+        document.getElementById('mun-topic').value = com.topic;
+        showToast(`Tópico sugerido cargado para ${com.id}`);
+      }
+    }
+
+    function switchMUNSubtab(tab) {
+      ['dossier', 'paper', 'speech', 'flow'].forEach(t => {
+        document.getElementById(`mun-subtab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`mun-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function setPaperMode(mode) {
+      state.paperMode = mode;
+      const isGen = mode === 'generate';
+      document.getElementById('paper-mode-gen').className = isGen ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('paper-mode-rev').className = !isGen ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('paper-review-input-wrap').classList.toggle('hidden', isGen);
+      document.getElementById('btn-mun-paper').textContent = isGen ? 'Generar Papel de Posición Oficial' : 'Revisar y Corregir Papel de Posición';
+    }
+
+    function setSpeechMode(mode) {
+      state.speechMode = mode;
+      const isGen = mode === 'generate';
+      document.getElementById('speech-mode-gen').className = isGen ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('speech-mode-rev').className = !isGen ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('speech-review-input-wrap').classList.toggle('hidden', isGen);
+      document.getElementById('btn-mun-speech').textContent = isGen ? 'Generar Discurso Inicial Protocolario' : 'Evaluar Discurso y Protocolo';
+    }
+
+    // Cronómetro Oradores MUN (1:00 / 1:30)
+    function setMUNTimer(secs) {
+      clearInterval(state.munInterval);
+      state.munRunning = false;
+      state.munDuration = secs;
+      state.munLeft = secs;
+      document.getElementById('mun-dur-60').className = secs === 60 ? 'btn btn-amber btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('mun-dur-90').className = secs === 90 ? 'btn btn-amber btn-sm' : 'btn btn-secondary btn-sm';
+      document.getElementById('mun-clock-btn').textContent = 'Iniciar';
+      refreshMUNClock();
+    }
+
+    function toggleMUNClock() {
+      if (state.munLeft <= 0) return;
+      state.munRunning = !state.munRunning;
+      const btn = document.getElementById('mun-clock-btn');
+      if (state.munRunning) {
+        btn.textContent = 'Pausar';
+        state.munInterval = setInterval(() => {
+          state.munLeft -= 1;
+          refreshMUNClock();
+          if (state.munLeft === 10) ringBell(1);
+          if (state.munLeft <= 0) {
+            clearInterval(state.munInterval);
+            state.munRunning = false;
+            btn.textContent = 'Iniciar';
+            ringBell(2);
+            showToast('Tiempo de orador concluido');
+          }
+        }, 1000);
+      } else {
+        clearInterval(state.munInterval);
+        btn.textContent = 'Iniciar';
+      }
+    }
+
+    function resetMUNClock() {
+      clearInterval(state.munInterval);
+      state.munRunning = false;
+      state.munLeft = state.munDuration;
+      document.getElementById('mun-clock-btn').textContent = 'Iniciar';
+      refreshMUNClock();
+    }
+
+    function refreshMUNClock() {
+      const m = Math.floor(state.munLeft / 60);
+      const s = state.munLeft % 60;
+      const el = document.getElementById('mun-clock');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      el.style.color = state.munLeft === 0 ? '#fda4af' : state.munLeft <= 10 ? '#fcd34d' : '#ffffff';
+    }
+
+    function getMUNData() {
+      const com = MUN_COMMITTEES.find(c => c.id === state.munCommitteeId) || MUN_COMMITTEES[0];
+      const country = document.getElementById('mun-country').value.trim() || 'México';
+      const topic = document.getElementById('mun-topic').value.trim() || com.topic;
+      const norm = country.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const profile = COUNTRY_DB[norm] || {
+        bloc: `Estados Miembros de la ONU y grupos regionales en ${com.id}`,
+        allies: 'Estados con intereses convergentes en cooperación multilateral, derecho internacional y desarrollo sostenible',
+        principles: `Respeto irrestricto a la Carta de las Naciones Unidas, igualdad soberana de los Estados, cooperación internacional y cumplimiento del mandato de ${com.name}.`,
+        redLines: 'Medidas coercitivas unilaterales sin mandato multilateral o disposiciones que vulneren la jurisdicción interna del Estado.'
+      };
+      return { com, country, topic, profile };
+    }
+
+    async function generateMUNDossier() {
+      const { com, country, topic, profile } = getMUNData();
+      const prompt = `Elabora un Dossier Diplomático completo para ${country} en ${com.name} sobre "${topic}". Incluye: 1) Postura histórica y actual de ${country}; 2) Tratados, convenciones y resoluciones previas de la ONU; 3) Aliados estratégicos y bloques regionales; 4) Líneas rojas diplomáticas; 5) Tres propuestas de solución viables.`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres Secretario General y asesor diplomático senior de Modelos de Naciones Unidas.',
+        () => `
+          <h3>1. Postura Histórica y Actual de ${country}</h3>
+          <p>Ante <strong>${com.name}</strong> y respecto al tópico <em>"${topic}"</em>, la delegación de <strong>${country}</strong> fundamenta su actuación diplomática en: ${profile.principles}</p>
+
+          <h3>2. Tratados, Convenciones y Resoluciones Clave</h3>
+          <ul>
+            <li><strong>Carta de las Naciones Unidas:</strong> Artículos 1 y 2 sobre mantenimiento de la paz, igualdad soberana y solución pacífica de controversias.</li>
+            <li><strong>Mandato de ${com.id}:</strong> ${com.focus}</li>
+            <li><strong>Precedentes de la ONU:</strong> Resoluciones previas de la Asamblea General, informes del Secretario General y marcos normativos multilaterales aplicables a <em>${topic}</em>.</li>
+          </ul>
+
+          <h3>3. Bloques Regionales y Aliados Estratégicos</h3>
+          <ul>
+            <li><strong>Bloques de pertenencia:</strong> ${profile.bloc}.</li>
+            <li><strong>Aliados naturales para redactar Hojas de Trabajo:</strong> ${profile.allies}.</li>
+          </ul>
+
+          <h3>4. Líneas Rojas Diplomáticas de ${country}</h3>
+          <p>${profile.redLines}</p>
+
+          <h3>5. Propuestas de Solución Viables para el Proyecto de Resolución</h3>
+          <ul>
+            <li><strong>Mecanismo de Cooperación y Seguimiento:</strong> Creación de un grupo de trabajo técnico bajo supervisión de ${com.id} para evaluar avances mediante indicadores transparentes.</li>
+            <li><strong>Transferencia Tecnológica y Financiamiento:</strong> Impulso a fondos de cooperación técnica voluntaria dirigidos a fortalecer capacidades institucionales sin condicionalidades políticas.</li>
+            <li><strong>Estándares Internacionales Verificables:</strong> Adopción de directrices multilaterales que armonicen la seguridad internacional, el desarrollo sostenible y los derechos humanos.</li>
+          </ul>
+        `,
+        'btn-mun-dossier'
+      );
+
+      document.getElementById('mun-dossier-result').innerHTML = html;
+      document.getElementById('mun-dossier-result-wrap').classList.remove('hidden');
+      showToast(`Dossier diplomático de ${country} generado`);
+    }
+
+    async function processMUNPaper() {
+      const { com, country, topic, profile } = getMUNData();
+      const draft = document.getElementById('mun-paper-draft').value.trim();
+      if (state.paperMode === 'review' && draft.length < 25) {
+        showToast('Pega tu borrador de Papel de Posición para revisarlo');
+        return;
+      }
+
+      const prompt = state.paperMode === 'generate'
+        ? `Redacta un Papel de Posición (Position Paper) oficial en tercera persona para ${country} en ${com.name} sobre "${topic}" con tres secciones: I. Antecedentes de la Problemática; II. Postura Oficial de ${country}; III. Propuestas de Solución.`
+        : `Revisa como Mesa Directiva de MUN este Papel de Posición de ${country} en ${com.name} sobre "${topic}". Evalúa tono diplomático, uso estricto de tercera persona y viabilidad:\n\n"${draft}"`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres Presidente de Mesa Directiva en MUN. Exiges protocolo formal y tercera persona estricta.',
+        () => {
+          if (state.paperMode === 'generate') {
+            return `
+              <div class="formal-doc">
+                <div style="font-family:sans-serif; font-size:0.75rem; color:var(--slate-500); text-transform:uppercase; margin-bottom:10px;">
+                  <strong>Comité:</strong> ${com.name} &nbsp;|&nbsp; <strong>Delegación:</strong> ${country}
+                </div>
+                <h4>I. Antecedentes de la Problemática</h4>
+                <p>La delegación de ${country} reconoce que "${topic}" constituye uno de los desafíos más relevantes para la comunidad internacional contemporánea. La interdependencia global exige actualizar los mecanismos de cooperación multilateral bajo el marco de la Carta de las Naciones Unidas.</p>
+                <h4>II. Postura Oficial de la Delegación de ${country}</h4>
+                <p>El Estado de ${country} reafirma su compromiso con ${profile.principles.toLowerCase()} En congruencia con su participación en ${profile.bloc}, esta delegación sostiene que cualquier medida adoptada por ${com.name} debe privilegiar el consenso multilateral y respetar la igualdad soberana de los Estados miembros.</p>
+                <h4>III. Propuestas de Solución</h4>
+                <p>La delegación de ${country} propone ante este órgano: (1) establecer mecanismos de intercambio técnico y transparencia entre los Estados miembros; (2) fomentar programas de asistencia financiera y capacitación institucional dirigidos a los países en desarrollo; y (3) instituir un mecanismo periódico de evaluación dentro de ${com.id} para dar seguimiento efectivo a las resoluciones aprobadas.</p>
+              </div>
+            `;
+          } else {
+            const firstPerson = /\b(yo|nosotros|nuestro|nuestra|nuestros|opino|creemos)\b/i.test(draft);
+            return `
+              <h3>Evaluación de Mesa Directiva — Papel de Posición (${country})</h3>
+              <ul>
+                <li><strong>Uso de Tercera Persona:</strong> ${firstPerson
+                  ? '<span style="color:var(--rose-600); font-weight:800;">Corrección necesaria:</span> Se detectaron pronombres en primera persona ("yo", "nosotros", "nuestro"). Sustitúyelos siempre por <em>"La delegación de ' + country + '"</em> o <em>"El Estado de ' + country + '"</em>.'
+                  : '<span style="color:var(--emerald-600); font-weight:800;">Correcto:</span> El documento mantiene el registro diplomático en tercera persona.'}</li>
+                <li><strong>Estructura Tripartita:</strong> Verifica que el texto cubra de forma equilibrada: (1) contexto histórico y jurídico internacional, (2) postura y tratados ratificados por ${country}, y (3) propuestas operativas concretas dentro del mandato de ${com.id}.</li>
+                <li><strong>Vocabulario Diplomático:</strong> Emplea verbos formales como <em>"reafirma", "exhorta", "encomienda"</em> y evita descalificaciones directas a otros Estados.</li>
+              </ul>
+            `;
+          }
+        },
+        'btn-mun-paper'
+      );
+
+      document.getElementById('mun-paper-result').innerHTML = html;
+      document.getElementById('mun-paper-result-wrap').classList.remove('hidden');
+      showToast('Papel de Posición procesado');
+    }
+
+    async function processMUNSpeech() {
+      const { com, country, topic, profile } = getMUNData();
+      const draft = document.getElementById('mun-speech-draft').value.trim();
+      if (state.speechMode === 'review' && draft.length < 20) {
+        showToast('Pega tu discurso inicial para evaluarlo');
+        return;
+      }
+
+      const prompt = state.speechMode === 'generate'
+        ? `Redacta un Discurso Inicial (Lista de Oradores, ~150 palabras) para ${country} en ${com.name} sobre "${topic}". Incluye saludo protocolario, gancho diplomático, postura nacional, llamado a la acción y cesión de tiempo.`
+        : `Evalúa este Discurso Inicial de ${country} en ${com.name} sobre "${topic}":\n\n"${draft}"`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres coach de oratoria diplomática en Modelos de Naciones Unidas.',
+        () => {
+          if (state.speechMode === 'generate') {
+            return `
+              <div class="formal-doc">
+                <p><em>"Honorable Mesa Directiva, distinguidos delegados y delegadas:</em></p>
+                <p>La eficacia de las Naciones Unidas no se mide por la cantidad de diagnósticos que emitimos, sino por nuestra voluntad política de transformar los desafíos globales en soluciones duraderas frente a <strong>${topic.toLowerCase()}</strong>.</p>
+                <p>Para la delegación de <strong>${country}</strong>, abordar este tema exige apego estricto a ${profile.principles.toLowerCase()} Ningún Estado puede resolver por sí solo una problemática transfronteriza, pero tampoco podemos aceptar soluciones impuestas que ignoren las realidades de cada región.</p>
+                <p>Por ello, ${country} convoca a todas las delegaciones de <strong>${com.name}</strong> a trabajar en bloques inclusivos durante los próximos caucus para construir un proyecto de resolución equilibrado, verificable y centrado en la cooperación internacional.</p>
+                <p><em>Muchas gracias. La delegación de ${country} cede el resto de su tiempo a la Mesa."</em></p>
+              </div>
+              <p style="font-size:0.78rem; color:var(--slate-500); margin-top:8px;">Duración estimada: <strong>55 segundos</strong> a ritmo diplomático pausado.</p>
+            `;
+          } else {
+            const hasGreet = /mesa directiva/i.test(draft);
+            const hasYield = /cede|tiempo/i.test(draft);
+            return `
+              <h3>Diagnóstico de Discurso Inicial (${country})</h3>
+              <ul>
+                <li><strong>Saludo Protocolario:</strong> ${hasGreet ? 'Correcto, saludas formalmente a la Mesa Directiva.' : 'Agrega al inicio: <em>"Honorable Mesa Directiva, distinguidos delegados..."</em>.'}</li>
+                <li><strong>Cesión de Tiempo:</strong> ${hasYield ? 'Correcto, cierras cediendo tu tiempo.' : 'Recuerda cerrar indicando a quién cedes tu tiempo sobrante (ej. <em>"La delegación cede su tiempo a la Mesa"</em>).'}</li>
+                <li><strong>Recomendación de Oratoria:</strong> Abre con una pregunta retórica o dato contundente antes de enunciar la postura oficial de ${country} para captar la atención del comité.</li>
+              </ul>
+            `;
+          }
+        },
+        'btn-mun-speech'
+      );
+
+      document.getElementById('mun-speech-result').innerHTML = html;
+      document.getElementById('mun-speech-result-wrap').classList.remove('hidden');
+      showToast('Discurso Inicial procesado');
+    }
+
+    function quickFlow(text) {
+      document.getElementById('mun-flow-query').value = text;
+      generateMUNFlow();
+    }
+
+    async function generateMUNFlow() {
+      const { com, country, topic, profile } = getMUNData();
+      const query = document.getElementById('mun-flow-query').value.trim() || 'Estrategia completa de flow de debate desde apertura hasta votación.';
+
+      const prompt = `Asesora a ${country} en ${com.name} sobre "${topic}". Consulta: "${query}". Provee guiones exactos de mociones (Caucus Moderado, Caucus Inmoderado, Lista de Oradores), uso de Puntos Parlamentarios y estrategia de Derecho de Réplica.`;
+
+      const html = await executeAnalysis(
+        prompt,
+        'Eres estratega parlamentario experto en procedimiento de Modelos de Naciones Unidas.',
+        () => `
+          <h3>1. Guiones Exactos para Proponer Mociones en Sala (${country})</h3>
+          <ul>
+            <li><strong>Apertura de Lista de Oradores:</strong> <em>"Honorable Mesa, la delegación de ${country} propone una moción para abrir la Lista de Oradores con un tiempo por orador de 1 minuto."</em></li>
+            <li><strong>Caucus Moderado (Diagnóstico):</strong> <em>"Moción para un Caucus Moderado de 10 minutos totales con tiempo por orador de 1 minuto, bajo el tema: Evaluación de los marcos jurídicos vigentes sobre ${topic}."</em></li>
+            <li><strong>Caucus Moderado (Soluciones):</strong> <em>"La delegación de ${country} propone un Caucus Moderado de 12 minutos totales, 1 minuto por orador, sobre: Mecanismos de cooperación técnica y financiera en ${com.id}."</em></li>
+            <li><strong>Caucus Inmoderado (Lobby):</strong> <em>"Moción para un Caucus Inmoderado de 15 minutos con el propósito de formar bloques de negociación y redactar hojas de trabajo."</em></li>
+          </ul>
+
+          <h3>2. Estrategia de Negociación y Redacción de Cláusulas</h3>
+          <p>Durante el Caucus Inmoderado, coordínate con tus aliados naturales (<strong>${profile.allies}</strong>) para redactar cláusulas preambulatorias (<em>"Recordando...", "Reconociendo..."</em>) y operativas (<em>"Exhorta a...", "Encomienda a...", "Decide establecer..."</em>) que protejan las líneas rojas de ${country}.</p>
+
+          <h3>3. Manejo de Puntos y Derecho de Réplica</h3>
+          <ul>
+            <li><strong>Punto de Orden:</strong> Úsalo si otra delegación o la Mesa omite un paso del reglamento (ej. votar una moción en orden incorrecto).</li>
+            <li><strong>Punto de Información Parlamentaria:</strong> Úsalo para preguntar a la Mesa sobre el estado de la votación o tiempos restantes.</li>
+            <li><strong>Derecho de Réplica:</strong> Si se ataca directamente la integridad o soberanía de ${country}, solicítalo por escrito o de viva voz según el reglamento y responde con serenidad diplomática en tercera persona.</li>
+          </ul>
+        `,
+        'btn-mun-flow'
+      );
+
+      document.getElementById('mun-flow-result').innerHTML = html;
+      document.getElementById('mun-flow-result-wrap').classList.remove('hidden');
+      showToast('Estrategia de Flow generada');
+    }
+
+    // =========================================================================
+    // CUADERNO DE SESIÓN (GUARDAR, EDITAR, DESCARGAR TXT, IMPRIMIR PDF)
+    // =========================================================================
+    function toggleNotebook(open) {
+      const drawer = document.getElementById('notebook-drawer');
+      if (open) {
+        renderNotebook();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function saveResultToNotebook(titlePrefix, category, sourceId) {
+      const el = document.getElementById(sourceId);
+      if (!el) return;
+      const text = el.innerText.trim();
+      if (!text) return;
+
+      const isBP = !document.getElementById('module-bp').classList.contains('hidden');
+      const ctx = isBP
+        ? document.getElementById('bp-motion').value.trim().slice(0, 42)
+        : `${document.getElementById('mun-country').value.trim()} (${state.munCommitteeId})`;
+
+      state.notebook.unshift({
+        id: Date.now(),
+        title: `${titlePrefix} — ${ctx}`,
+        category,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveNotebookStorage();
+      showToast('Guardado en el Cuaderno de Sesión');
+    }
+
+    function addBlankNote() {
+      const isBP = !document.getElementById('module-bp').classList.contains('hidden');
+      state.notebook.unshift({
+        id: Date.now(),
+        title: 'Nota de Preparación / Apunte Rápido',
+        category: isBP ? 'Parlamento Británico' : 'Naciones Unidas',
+        text: 'Escribe aquí tus argumentos, refutaciones o cláusulas...',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveNotebookStorage();
+      renderNotebook();
+    }
+
+    function editNote(id, val) {
+      const item = state.notebook.find(n => n.id === id);
+      if (item) {
+        item.text = val;
+        saveNotebookStorage();
+      }
+    }
+
+    function removeNote(id) {
+      state.notebook = state.notebook.filter(n => n.id !== id);
+      saveNotebookStorage();
+      renderNotebook();
+      showToast('Nota eliminada');
+    }
+
+    function saveNotebookStorage() {
+      try {
+        localStorage.setItem('ed_notebook_v2', JSON.stringify(state.notebook));
+      } catch (e) {}
+      document.getElementById('notebook-count').textContent = state.notebook.length;
+    }
+
+    function renderNotebook() {
+      document.getElementById('notebook-count').textContent = state.notebook.length;
+      const body = document.getElementById('notebook-items');
+      if (state.notebook.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding:48px 16px; color:var(--slate-500);">
+            <strong style="display:block; color:var(--navy-800); margin-bottom:6px;">Tu cuaderno está vacío</strong>
+            <span style="font-size:0.82rem;">Presiona "Guardar en Cuaderno" en cualquier análisis, discurso o dossier generado para tenerlo disponible durante tu debate.</span>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = state.notebook.map(n => `
+        <div class="note-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+            <div>
+              <span class="result-tag">${n.category}</span>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:4px;">${n.title}</div>
+              <span style="font-size:0.72rem; color:var(--slate-400);">${n.time}</span>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyNoteById(${n.id})">Copiar</button>
+              <button class="btn btn-secondary btn-sm" style="color:var(--rose-600);" onclick="removeNote(${n.id})">Borrar</button>
+            </div>
+          </div>
+          <textarea rows="5" oninput="editNote(${n.id}, this.value)" style="font-size:0.8rem;">${n.text}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function copyNoteById(id) {
+      const n = state.notebook.find(item => item.id === id);
+      if (n) copyRawString(n.text);
+    }
+
+    function copyTextFrom(elId) {
+      const el = document.getElementById(elId);
+      if (el) copyRawString(el.innerText.trim());
+    }
+
+    function copyRawString(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Texto copiado al portapapeles');
+    }
+
+    function exportNotebookTxt() {
+      if (state.notebook.length === 0) {
+        showToast('No hay notas para descargar');
+        return;
+      }
+      const txt = state.notebook.map(n =>
+        `==================================================\n[${n.category}] ${n.title} (${n.time})\n==================================================\n${n.text}\n\n`
+      ).join('');
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Cuaderno_Entrenador_Debate.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo .TXT descargado');
+    }
+
+    function printNotebook() {
+      if (state.notebook.length === 0) {
+        showToast('Agrega notas al cuaderno antes de imprimir');
+        return;
+      }
+      const area = document.getElementById('print-area');
+      area.innerHTML = `
+        <h1 style="font-size:20px; font-weight:bold; margin-bottom:14px;">Entrenador de Debate — Cuaderno de Sesión</h1>
+        ${state.notebook.map(n => `
+          <div style="margin-bottom:18px; border-bottom:1px solid #ccc; padding-bottom:12px;">
+            <div style="font-size:11px; color:#555; text-transform:uppercase;">${n.category} · ${n.time}</div>
+            <h2 style="font-size:15px; font-weight:bold; margin:4px 0 8px;">${n.title}</h2>
+            <pre style="white-space:pre-wrap; font-family:inherit; font-size:12px; line-height:1.5;">${n.text}</pre>
+          </div>
+        `).join('')}
+      `;
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL CONFIGURACIÓN OPCIONAL DE API KEY GRATUITA
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('optional-api-key').value = localStorage.getItem('ed_gemini_free_key') || '';
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveOptionalApiKey() {
+      const k = document.getElementById('optional-api-key').value.trim();
+      if (k) {
+        localStorage.setItem('ed_gemini_free_key', k);
+        showToast('API Key gratuita conectada');
+      } else {
+        localStorage.removeItem('ed_gemini_free_key');
+        showToast('Modo Offline gratuito activado');
+      }
+      updateAIModeBadge();
+      closeSettingsModal();
+    }
+
+    function updateAIModeBadge() {
+      const hasKey = Boolean(localStorage.getItem('ed_gemini_free_key'));
+      document.getElementById('ai-mode-label').textContent = hasKey ? 'IA Gemini Conectada' : 'Motor Offline Gratis';
+    }
+  </script>
+</body>
+</html>
